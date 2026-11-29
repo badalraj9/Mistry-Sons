@@ -1,0 +1,6 @@
+{
+  "name": "Mistry & Sons — Mumbai Bespoke Tailoring",
+  "description": "Unhurried bespoke and made-to-measure tailoring in South Mumbai. Transparent cloth and making charges, tropical high-twist wool craft, and private patron sittings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

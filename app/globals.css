@@ -1,0 +1,359 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-chalk-linen: #F4F2ED;
+  --color-raw-hymo: #E7E2D8;
+  --color-charcoal-worsted: #1C1F22;
+  --color-muted-gabardine: #5B6168;
+  --color-midnight-barathea: #132238;
+  --color-midnight-surface: #1A2D48;
+  --color-burnished-horn: #7A5C43;
+  --color-burnished-horn-light: #C6A482;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Base focus accessibility and typography tuning */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7A5C43;
+    outline-offset: 3px;
+  }
+
+  [data-room-theme="circle"] :focus-visible {
+    outline: 2px solid #C6A482;
+    outline-offset: 3px;
+  }
+}
+
+/* Thread-line link hover hairline using GPU-composited scaleX */
+.thread-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.thread-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.thread-link:hover::after,
+.thread-link:focus-visible::after,
+.thread-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.thread-link-horn::after {
+  background-color: #7A5C43;
+}
+
+[data-room-theme="circle"] .thread-link-horn::after {
+  background-color: #C6A482;
+}
+
+/* Tactile weave patterns for swatch inspection (GPU-composited transform on hover) */
+.weave-high-twist {
+  background-color: #2B2F34;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(244, 242, 237, 0.08) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgba(244, 242, 237, 0.06) 0 1px, transparent 1px 4px);
+}
+
+.weave-fresco {
+  background-color: #3D454D;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(244, 242, 237, 0.09) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(244, 242, 237, 0.09) 0 1px, transparent 1px 3px);
+}
+
+.weave-hopsack {
+  background-color: #6B6257;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(28, 31, 34, 0.16) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(90deg, rgba(244, 242, 237, 0.12) 0 2px, transparent 2px 5px);
+}
+
+.weave-barathea {
+  background-color: #132238;
+  background-image:
+    repeating-linear-gradient(135deg, rgba(244, 242, 237, 0.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(45deg, rgba(198, 164, 130, 0.05) 0 1px, transparent 1px 5px);
+}
+
+.weave-tussar {
+  background-color: #DFD6C5;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(122, 92, 67, 0.12) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(0deg, rgba(122, 92, 67, 0.07) 0 1px, transparent 1px 4px);
+}
+
+.weave-poplin {
+  background-color: #E8ECEF;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(28, 31, 34, 0.04) 0 1px, transparent 1px 2px),
+    repeating-linear-gradient(0deg, rgba(28, 31, 34, 0.03) 0 1px, transparent 1px 2px);
+}
+
+/* Studio light-box optical filters for authentic Ballard Estate cloth inspection */
+.studio-light-daylight {
+  filter: contrast(1.02) saturate(1);
+}
+
+.studio-light-monsoon {
+  filter: contrast(0.96) saturate(0.86) brightness(0.97) hue-rotate(-4deg);
+}
+
+.studio-light-chandelier {
+  filter: contrast(1.08) sepia(0.24) brightness(0.92) saturate(1.12);
+}
+
+/* Tactile brass-rimmed linen-tester loupe */
+.optical-loupe-ring {
+  border: 1.5px solid rgba(198, 164, 130, 0.85);
+  box-shadow:
+    inset 0 0 18px rgba(19, 34, 56, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 12px 28px -8px rgba(19, 34, 56, 0.45);
+}
+
+/* Restrained tactile brass-horn range control for jacket anatomy peel depth */
+.tactile-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(28, 31, 34, 0.14);
+}
+
+.tactile-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #8A684D 0%, #6E513A 100%);
+  border: 1.5px solid #F4F2ED;
+  box-shadow:
+    0 2px 6px rgba(28, 31, 34, 0.25),
+    inset 0 1px 0 rgba(255, 248, 240, 0.35);
+  cursor: pointer;
+}
+
+.tactile-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #8A684D 0%, #6E513A 100%);
+  border: 1.5px solid #F4F2ED;
+  box-shadow: 0 2px 6px rgba(28, 31, 34, 0.25);
+  cursor: pointer;
+}
+
+/* Subtle blended skeuomorphic island surfaces (whisper elevation, low tonal delta, GPU-friendly) */
+.island-navbar {
+  background: linear-gradient(180deg, rgba(248, 246, 241, 0.94) 0%, rgba(240, 236, 228, 0.92) 100%);
+  border: 1px solid rgba(28, 31, 34, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.68),
+    inset 0 -1px 0 rgba(28, 31, 34, 0.05),
+    0 8px 22px -12px rgba(28, 31, 34, 0.14),
+    0 2px 6px -2px rgba(28, 31, 34, 0.06);
+}
+
+.island-navbar-dark {
+  background: linear-gradient(180deg, rgba(24, 42, 68, 0.94) 0%, rgba(17, 30, 50, 0.93) 100%);
+  border: 1px solid rgba(244, 242, 237, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 242, 237, 0.13),
+    inset 0 -1px 0 rgba(5, 10, 18, 0.42),
+    0 12px 28px -14px rgba(4, 9, 16, 0.5),
+    0 3px 8px -3px rgba(4, 9, 16, 0.28);
+}
+
+.island-showroom {
+  background: linear-gradient(180deg, #F7F5F0 0%, #F1EEE7 100%);
+  border: 1px solid rgba(28, 31, 34, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 14px 32px -20px rgba(28, 31, 34, 0.15),
+    0 2px 8px -3px rgba(28, 31, 34, 0.05);
+}
+
+.island-showroom-warm {
+  background: linear-gradient(180deg, #EFEBE3 0%, #E8E2D7 100%);
+  border: 1px solid rgba(28, 31, 34, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 14px 32px -20px rgba(28, 31, 34, 0.14),
+    0 2px 8px -3px rgba(28, 31, 34, 0.05);
+}
+
+.island-showroom-dark {
+  background: linear-gradient(180deg, #1A2D49 0%, #15253D 100%);
+  border: 1px solid rgba(244, 242, 237, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 242, 237, 0.1),
+    0 16px 36px -20px rgba(4, 9, 16, 0.48),
+    0 3px 10px -4px rgba(4, 9, 16, 0.26);
+}
+
+.island-hero-frame {
+  border: 1px solid rgba(28, 31, 34, 0.14);
+  box-shadow:
+    0 18px 40px -22px rgba(28, 31, 34, 0.28),
+    0 4px 12px -4px rgba(28, 31, 34, 0.1);
+}
+
+.island-inset {
+  background: linear-gradient(180deg, #E6E0D5 0%, #ECE7DD 100%);
+  border: 1px solid rgba(28, 31, 34, 0.08);
+  box-shadow:
+    inset 0 1.5px 4px rgba(28, 31, 34, 0.07),
+    0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.island-inset-dark {
+  background: linear-gradient(180deg, #101D30 0%, #14243B 100%);
+  border: 1px solid rgba(244, 242, 237, 0.08);
+  box-shadow:
+    inset 0 1.5px 5px rgba(4, 9, 16, 0.42),
+    0 1px 0 rgba(244, 242, 237, 0.06);
+}
+
+/* Restrained tactile pressable button surfaces */
+.tactile-btn-dark {
+  background: linear-gradient(180deg, #1A2C46 0%, #132238 100%);
+  border: 1px solid rgba(11, 20, 34, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 242, 237, 0.16),
+    0 3px 8px -3px rgba(19, 34, 56, 0.34),
+    0 1px 2px rgba(19, 34, 56, 0.16);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+}
+
+.tactile-btn-dark:hover {
+  filter: brightness(1.07);
+}
+
+.tactile-btn-dark:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.3);
+}
+
+.tactile-btn-horn {
+  background: linear-gradient(180deg, #85654B 0%, #70533C 100%);
+  border: 1px solid rgba(86, 62, 43, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 232, 0.22),
+    0 3px 8px -3px rgba(122, 92, 67, 0.3);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+}
+
+.tactile-btn-horn:active {
+  transform: translateY(1px);
+}
+
+.tactile-btn-linen {
+  background: linear-gradient(180deg, #F8F6F1 0%, #ECE7DD 100%);
+  border: 1px solid rgba(28, 31, 34, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 3px 8px -3px rgba(28, 31, 34, 0.14);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+}
+
+.tactile-btn-linen:hover {
+  filter: brightness(0.985);
+}
+
+.tactile-btn-linen:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1.5px 3px rgba(28, 31, 34, 0.12);
+}
+
+.tactile-nav-active {
+  background: linear-gradient(180deg, #E7E1D6 0%, #EDE8DF 100%);
+  border: 1px solid rgba(28, 31, 34, 0.08);
+  box-shadow:
+    inset 0 1px 2.5px rgba(28, 31, 34, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.tactile-nav-active-dark {
+  background: linear-gradient(180deg, #0F1C2F 0%, #15253E 100%);
+  border: 1px solid rgba(244, 242, 237, 0.1);
+  box-shadow:
+    inset 0 1px 3px rgba(3, 7, 14, 0.5),
+    0 1px 0 rgba(244, 242, 237, 0.08);
+}
+
+/* Two-Room Tonal View Transition: Silk-Curtain Cross-Dissolve */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 720ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root) {
+  animation-name: silk-fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: silk-fade-in;
+}
+
+@keyframes silk-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes silk-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Honor reduced-motion preferences with dignified short opacity cross-fades */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+  }
+
+  .thread-link::after {
+    transition: opacity 150ms ease;
+    transform: scaleX(1);
+    opacity: 0;
+  }
+
+  .thread-link:hover::after,
+  .thread-link:focus-visible::after,
+  .thread-link[aria-current="page"]::after {
+    opacity: 1;
+  }
+}
