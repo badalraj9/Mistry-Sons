@@ -1,4 +1,9 @@
 import HouseShell from '@/components/HouseShell';
+
+export default function HomePage() {
+  return <HouseShell initialRoom="threshold" />;
+}
+
 import { HOUSE_ROOMS, type RoomId } from '@/lib/tailoring';
 
 const VALID_ROOMS: ReadonlySet<string> = new Set(HOUSE_ROOMS.map((r) => r.id));
